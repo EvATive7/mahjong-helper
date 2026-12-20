@@ -3,12 +3,13 @@ package main
 import (
 	"flag"
 	"fmt"
-	"github.com/EndlessCheng/mahjong-helper/util"
-	"github.com/EndlessCheng/mahjong-helper/util/model"
-	"github.com/fatih/color"
 	"math/rand"
 	"strings"
 	"time"
+
+	"github.com/EndlessCheng/mahjong-helper/util"
+	"github.com/EndlessCheng/mahjong-helper/util/model"
+	"github.com/fatih/color"
 )
 
 var (
@@ -27,6 +28,8 @@ var (
 	humanDoraTiles string
 
 	port int
+
+	forward string
 )
 
 func init() {
@@ -49,6 +52,7 @@ func init() {
 	flag.StringVar(&humanDoraTiles, "d", "", "同 -dora")
 	flag.IntVar(&port, "port", 12121, "指定服务端口")
 	flag.IntVar(&port, "p", 12121, "同 -port")
+	flag.StringVar(&forward, "forward", "", "解析结果转发端点")
 }
 
 const (

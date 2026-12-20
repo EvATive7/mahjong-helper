@@ -1,11 +1,13 @@
 package main
 
 import (
-	"github.com/EndlessCheng/mahjong-helper/util"
+	"encoding/json"
 	"fmt"
 	"strings"
-	"github.com/fatih/color"
+
+	"github.com/EndlessCheng/mahjong-helper/util"
 	"github.com/EndlessCheng/mahjong-helper/util/model"
+	"github.com/fatih/color"
 )
 
 func simpleBestDiscardTile(playerInfo *model.PlayerInfo) int {
@@ -66,6 +68,8 @@ func analysisPlayerWithRisk(playerInfo *model.PlayerInfo, mixedRiskTable riskTab
 		// 分析手牌
 		shanten, results14, incShantenResults14 := util.CalculateShantenWithImproves14(playerInfo)
 
+		jsonData, _ := json.MarshalIndent(incShantenResults14, "", "    ")
+		fmt.Println(string(jsonData))
 		// 提示信息
 		if shanten == -1 {
 			color.HiRed("【已和牌】")
